@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace FreelancePlatform.Migrations;
 
 /// <inheritdoc />
-public partial class _20261215135936_InitialCreate : Migration
+public partial class _20261216102848_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -99,8 +99,8 @@ public partial class _20261215135936_InitialCreate : Migration
             name: "AspNetUserLogins",
             columns: table => new
             {
-                LoginProvider = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false),
-                ProviderKey = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false),
+                LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                ProviderKey = table.Column<string>(type: "nvarchar(450)", nullable: false),
                 ProviderDisplayName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 UserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
             },
@@ -144,8 +144,8 @@ public partial class _20261215135936_InitialCreate : Migration
             columns: table => new
             {
                 UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                LoginProvider = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false),
-                Name = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false),
+                LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                Name = table.Column<string>(type: "nvarchar(450)", nullable: false),
                 Value = table.Column<string>(type: "nvarchar(max)", nullable: true)
             },
             constraints: table =>

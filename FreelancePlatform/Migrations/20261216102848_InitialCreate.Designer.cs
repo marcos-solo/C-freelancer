@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FreelancePlatform.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261215135936_InitialCreate")]
-partial class _20261215135936_InitialCreate
+[Migration("20261216102848_InitialCreate")]
+partial class _20261216102848_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -302,12 +302,10 @@ partial class _20261215135936_InitialCreate
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
             {
                 b.Property<string>("LoginProvider")
-                    .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)");
+                    .HasColumnType("nvarchar(450)");
 
                 b.Property<string>("ProviderKey")
-                    .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)");
+                    .HasColumnType("nvarchar(450)");
 
                 b.Property<string>("ProviderDisplayName")
                     .HasColumnType("nvarchar(max)");
@@ -344,12 +342,10 @@ partial class _20261215135936_InitialCreate
                     .HasColumnType("nvarchar(450)");
 
                 b.Property<string>("LoginProvider")
-                    .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)");
+                    .HasColumnType("nvarchar(450)");
 
                 b.Property<string>("Name")
-                    .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)");
+                    .HasColumnType("nvarchar(450)");
 
                 b.Property<string>("Value")
                     .HasColumnType("nvarchar(max)");

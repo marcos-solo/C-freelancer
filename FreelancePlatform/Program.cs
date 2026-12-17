@@ -89,7 +89,8 @@ using (var scope = app.Services.CreateScope())
             db.Database.Migrate();
             break;
         }
-        catch (Microsoft.Data.SqlClient.SqlException ex) when (retries > 1)
+        catch (Microsoft.Data.SqlClient.SqlException ex) when (
+            retries > 1 && ex.Number is 2 or 53 or 40 or 258 or 4060 or 10060 or 10061 or 11001)
         {
             retries--;
             Console.WriteLine($"Database not ready, retrying ({retries} left): {ex.Message}");
