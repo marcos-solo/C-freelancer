@@ -89,11 +89,10 @@ using (var scope = app.Services.CreateScope())
             db.Database.Migrate();
             break;
         }
-        catch (Exception ex)
+        catch (Microsoft.Data.SqlClient.SqlException ex) when (retries > 1)
         {
             retries--;
             Console.WriteLine($"Database not ready, retrying ({retries} left): {ex.Message}");
-            if (retries == 0) throw;
             Thread.Sleep(5000);
         }
     }
