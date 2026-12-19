@@ -1,0 +1,144 @@
+<section class="projects-page">
+  <header class="page-header">
+    <div class="page-intro">
+      <p class="eyebrow">Make your next move</p>
+      <h1>Open projects</h1>
+      <p class="intro-copy">Explore opportunities, find the right fit, and do your best work.</p>
+    </div>
+    @if (auth.role() === 'Client') {
+      <button class="new-project-btn" type="button" (click)="toggleCreateForm()">
+        {{ showCreateForm() ? 'Close form' : '+ Post a project' }}
+      </button>
+    }
+  </header>
+
+  @if (showCreateForm() && auth.role() === 'Client') {
+    <form class="create-form" (ngSubmit)="createProject()">
+      <div class="form-heading">
+        <p class="eyebrow">Share your next idea</p>
+        <h2>Create a project</h2>
+        <p>Give freelancers the details they need to get started.</p>
+      </div>
+
+      <label>
+        Project title
+        <input
+          name="title"
+          [(ngModel)]="newProject.title"
+          required
+          minlength="3"
+          placeholder="e.g. Build a portfolio website"
+        />
+      </label>
+
+      <label>
+        Project description
+        <textarea
+          name="description"
+          [(ngModel)]="newProject.description"
+          required
+          rows="4"
+          placeholder="What do you need help with?"
+        ></textarea>
+      </label>
+
+      <div class="row">
+        <label>
+          Minimum budget <span class="field-hint">USD</span>
+          <input
+            name="budgetMin"
+            type="number"
+            [(ngModel)]="newProject.budgetMin"
+            min="1"
+            required
+          />
+        </label>
+        <label>
+          Maximum budget <span class="field-hint">USD</span>
+          <input
+            name="budgetMax"
+            type="number"
+            [(ngModel)]="newProject.budgetMax"
+            min="1"
+            required
+          />
+        </label>
+      </div>
+
+      <label>
+        Deadline
+        <input name="deadline" type="datetime-local" [(ngModel)]="newProject.deadline" required />
+      </label>
+
+      @if (createError()) {
+        <p class="error" role="alert">{{ createError() }}</p>
+      }
+
+      <div class="actions">
+        <button class="submit-btn" type="submit">Publish project</button>
+        <button class="cancel-btn" type="button" (click)="toggleCreateForm()">Cancel</button>
+      </div>
+    </form>
+  }
+
+  @if (loading()) {
+    <div class="state-card" role="status">
+      <span class="loading-dot" aria-hidden="true"></span>Finding open projects…
+    </div>
+  } @else if (error()) {
+    <p class="error state-card" role="alert">{{ error() }}</p>
+  } @else if (projects().length === 0) {
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">✦</span>
+      <h2>No open projects yet</h2>
+      <p>There aren’t any opportunities to browse right now. Check back soon for new projects.</p>
+      @if (auth.role() === 'Client') {
+        <button class="submit-btn" type="button" (click)="toggleCreateForm()">
+          Post the first project
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="results-heading">
+      <h2>Browse opportunities</h2>
+      <span>{{ projects().length }} {{ projects().length === 1 ? 'project' : 'projects' }}</span>
+    </div>
+    <ul class="project-list">
+      @for (p of projects(); track p.id) {
+        <li class="project-card">
+          <div class="card-topline">
+            <span class="status"
+              ><span class="status-dot" aria-hidden="true"></span>{{ p.status }}</span
+            >
+            <span class="deadline">Due {{ p.deadline | date: 'mediumDate' }}</span>
+          </div>
+          <h3>
+            <a [routerLink]="['/projects', p.id]">{{ p.title }}</a>
+          </h3>
+          <p class="project-description">{{ p.description }}</p>
+          <div class="card-footer">
+            <div class="project-budget">
+              <span>Budget</span>
+              <strong
+                >{{ p.budgetMin | currency: 'USD' : 'symbol' : '1.0-0' }} –
+                {{ p.budgetMax | currency: 'USD' : 'symbol' : '1.0-0' }}</strong
+              >
+            </div>
+            <div class="client-info">
+              <span class="client-avatar" aria-hidden="true">{{ p.clientName.charAt(0) }}</span>
+              <span
+                ><small>Posted by</small><strong>{{ p.clientName }}</strong></span
+              >
+            </div>
+            <a
+              class="view-link"
+              [routerLink]="['/projects', p.id]"
+              [attr.aria-label]="'View project: ' + p.title"
+              >View project <span aria-hidden="true">&rarr;</span></a
+            >
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

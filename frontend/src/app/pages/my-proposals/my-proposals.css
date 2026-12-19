@@ -1,0 +1,64 @@
+.my-proposals-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.proposal-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.proposal-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+  .head a {
+    text-decoration: none;
+    color: #2563eb;
+  }
+
+.proposal-card dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.proposal-card dt {
+  font-weight: 600;
+}
+
+.proposal-card dd {
+  margin: 0;
+}
+
+.cover {
+  color: #444;
+  white-space: pre-wrap;
+  margin: 0.5rem 0 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  font-size: 0.85rem;
+}
+
+.error {
+  color: #b00020;
+}

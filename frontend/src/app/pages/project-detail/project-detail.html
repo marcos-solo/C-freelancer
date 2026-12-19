@@ -1,0 +1,149 @@
+<section class="detail-page">
+  <a routerLink="/projects" class="back"><span aria-hidden="true">&larr;</span> All projects</a>
+
+  @if (loading()) {
+  <div class="loading-state" role="status">Loading project details…</div>
+  } @else if (error()) {
+  <p class="error page-message" role="alert">{{ error() }}</p>
+  } @else if (project(); as p) {
+  <header class="project-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Project details</p>
+      <h1>{{ p.title }}</h1>
+      <p class="client-line">Posted by <strong>{{ p.clientName }}</strong></p>
+    </div>
+    <span class="status">{{ p.status }}</span>
+  </header>
+
+  <div class="project-overview">
+    <section class="brief-card" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">The brief</h2>
+      <p class="description">{{ p.description }}</p>
+    </section>
+
+    <dl class="meta">
+      <div class="meta-item budget-item">
+        <dt>Project budget</dt>
+        <dd>{{ p.budgetMin | currency:'USD':'symbol':'1.0-0' }} <span aria-hidden="true">–</span> {{ p.budgetMax | currency:'USD':'symbol':'1.0-0' }}</dd>
+      </div>
+      <div class="meta-item">
+        <dt>Deadline</dt>
+        <dd>{{ p.deadline | date:'mediumDate' }}</dd>
+      </div>
+      @if (p.acceptedFreelancerName) {
+      <div class="meta-item">
+        <dt>Working with</dt>
+        <dd>{{ p.acceptedFreelancerName }}</dd>
+      </div>
+      }
+    </dl>
+  </div>
+
+  @if (actionError()) {
+  <p class="error page-message" role="alert">{{ actionError() }}</p>
+  }
+
+  @if (canPropose()) {
+  <form class="proposal-form panel" (ngSubmit)="submitProposal()">
+    <div class="section-heading">
+      <p class="eyebrow">Ready to get started?</p>
+      <h2>Send your proposal</h2>
+      <p>Tell the client how you can help and what you’d charge.</p>
+    </div>
+    <label>
+      Your bid <span class="field-hint">USD</span>
+      <input name="amount" type="number" [(ngModel)]="newProposal.amount" min="1" required />
+    </label>
+    <label>
+      Cover note
+      <textarea name="coverNote" [(ngModel)]="newProposal.coverNote" rows="4" required></textarea>
+    </label>
+    <button class="primary-btn" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Submitting…' : 'Submit proposal' }}
+    </button>
+  </form>
+  }
+
+  @if (isOwner()) {
+  <section class="owner-section panel" aria-labelledby="proposals-heading">
+    <div class="section-heading section-heading-row">
+      <div>
+        <p class="eyebrow">Find your fit</p>
+        <h2 id="proposals-heading">Proposals <span class="count">{{ proposals().length }}</span></h2>
+      </div>
+      @if (canComplete()) {
+      <button type="button" class="complete-btn" (click)="completeProject()">
+        Mark project completed
+      </button>
+      }
+    </div>
+
+    @if (proposals().length === 0) {
+    <p class="empty-state">No proposals yet. They’ll show up here when freelancers apply.</p>
+    } @else {
+    <ul class="proposal-list">
+      @for (pr of proposals(); track pr.id) {
+      <li class="proposal-card">
+        <div class="proposal-head">
+          <div>
+            <strong>{{ pr.freelancerName }}</strong>
+            <span class="proposal-caption">Freelancer proposal</span>
+          </div>
+          <span class="amount">{{ pr.amount | currency:'USD':'symbol':'1.0-0' }}</span>
+        </div>
+        <p class="cover-note">{{ pr.coverNote }}</p>
+        <div class="proposal-footer">
+          <span class="status">{{ pr.status }}</span>
+          @if (pr.status === 'Pending' && p.status === 'Open') {
+          <button type="button" class="secondary-btn" (click)="acceptProposal(pr.id)">Accept proposal</button>
+          }
+        </div>
+      </li>
+      }
+    </ul>
+    }
+  </section>
+  }
+
+  @if (canReview()) {
+  <section class="review-section panel" aria-labelledby="review-heading">
+    <div class="section-heading">
+      <p class="eyebrow">Project complete</p>
+      <h2 id="review-heading">Leave a review</h2>
+    </div>
+
+    @if (hasReviewed()) {
+    <p class="success" role="status">{{ reviewMessage() }}</p>
+    } @else {
+    <p class="review-target">You’re reviewing <strong>{{ reviewTargetName() }}</strong></p>
+
+    <form (ngSubmit)="submitReview()">
+      <label>
+        Rating
+        <select name="rating" [(ngModel)]="reviewRating">
+          <option [ngValue]="5">5 — Excellent</option>
+          <option [ngValue]="4">4 — Good</option>
+          <option [ngValue]="3">3 — Okay</option>
+          <option [ngValue]="2">2 — Poor</option>
+          <option [ngValue]="1">1 — Bad</option>
+        </select>
+      </label>
+
+      <label>
+        Comment
+        <textarea name="comment" [(ngModel)]="reviewComment" rows="4" required></textarea>
+      </label>
+
+      @if (reviewMessage()) {
+      <p class="error" role="alert">{{ reviewMessage() }}</p>
+      }
+
+      <button class="primary-btn" type="submit" [disabled]="reviewSubmitting()">
+        {{ reviewSubmitting() ? 'Submitting…' : 'Submit review' }}
+      </button>
+    </form>
+    }
+  </section>
+  }
+  }
+</section>

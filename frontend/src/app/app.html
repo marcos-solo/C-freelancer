@@ -1,0 +1,25 @@
+<header class="navbar">
+  <a routerLink="/projects" class="brand" aria-label="FreelancePlatform home">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>Freelance<span class="brand-accent">Platform</span></span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    @if (auth.isLoggedIn()) {
+      @if (auth.role() === 'Client') {
+        <a class="nav-link" routerLink="/my-projects">My projects</a>
+      }
+      @if (auth.role() === 'Freelancer') {
+        <a class="nav-link" routerLink="/my-proposals">My proposals</a>
+      }
+      <a class="account-link" [routerLink]="['/users', auth.userId()]">{{ auth.username() }}</a>
+      <button class="nav-button" type="button" (click)="logout()">Sign out</button>
+    } @else {
+      <a class="nav-link" routerLink="/login">Sign in</a>
+      <a class="nav-cta" routerLink="/register">Get started</a>
+    }
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>

@@ -1,0 +1,75 @@
+<section class="auth-page auth-page-register">
+  <div class="auth-card">
+    <p class="auth-eyebrow">Join the community</p>
+    <h1>Create your account</h1>
+    <p class="auth-intro">Connect with great people and make your next project happen.</p>
+
+    <form (ngSubmit)="register()">
+      <label>
+        Username
+        <input
+          name="username"
+          [(ngModel)]="model.username"
+          required
+          minlength="3"
+          autocomplete="username"
+          placeholder="Choose a username"
+        />
+      </label>
+
+      <label>
+        Email address
+        <input
+          name="email"
+          type="email"
+          [(ngModel)]="model.email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+        />
+      </label>
+
+      <label>
+        Display name
+        <input
+          name="displayName"
+          [(ngModel)]="model.displayName"
+          required
+          autocomplete="name"
+          placeholder="How people will know you"
+        />
+      </label>
+
+      <label>
+        Password
+        <input
+          name="password"
+          type="password"
+          [(ngModel)]="model.password"
+          required
+          minlength="6"
+          autocomplete="new-password"
+          placeholder="At least 6 characters"
+        />
+      </label>
+
+      <label>
+        I want to…
+        <select name="role" [(ngModel)]="model.role">
+          <option value="Client">Hire freelancers</option>
+          <option value="Freelancer">Find freelance work</option>
+        </select>
+      </label>
+
+      @if (error()) {
+        <p class="auth-error" role="alert">{{ error() }}</p>
+      }
+
+      <button class="auth-submit" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="auth-alt">Already have an account? <a routerLink="/login">Sign in</a></p>
+  </div>
+</section>

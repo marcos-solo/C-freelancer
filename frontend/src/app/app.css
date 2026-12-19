@@ -1,0 +1,145 @@
+.navbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 72px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem clamp(1rem, 5vw, 3.5rem);
+  border-bottom: 1px solid #e6ece8;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 4px 18px rgb(23 35 31 / 3%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #17231f;
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 10px;
+  background: #147d5a;
+  box-shadow: 0 4px 10px rgb(20 125 90 / 20%);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.brand-accent {
+  color: #147d5a;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-link,
+.account-link,
+.nav-cta,
+.nav-button {
+  min-height: 40px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #4e6057;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.nav-link:hover,
+.account-link:hover {
+  background: #f2f7f4;
+  color: #106447;
+}
+
+.account-link {
+  color: #17231f;
+}
+
+.nav-cta {
+  background: #147d5a;
+  color: #fff;
+}
+
+.nav-cta:hover {
+  background: #106447;
+  color: #fff;
+}
+
+.nav-button {
+  border-color: #e3eae6;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  border-color: #cbd9d0;
+  background: #f7faf8;
+  color: #17231f;
+}
+
+.navbar :focus-visible {
+  outline: 3px solid rgb(20 125 90 / 32%);
+  outline-offset: 3px;
+}
+
+main {
+  padding: 0 1rem;
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    min-height: 64px;
+    gap: 0.5rem;
+    padding-inline: 0.8rem;
+  }
+
+  .brand {
+    gap: 0.45rem;
+    font-size: 0.9rem;
+  }
+
+  .brand-mark {
+    width: 1.95rem;
+    height: 1.95rem;
+  }
+
+  .nav-links {
+    gap: 0.15rem;
+  }
+
+  .nav-link,
+  .account-link,
+  .nav-cta,
+  .nav-button {
+    min-height: 36px;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.78rem;
+  }
+}

@@ -1,0 +1,31 @@
+<section class="my-projects-page">
+  <h1>My Projects</h1>
+
+  @if (loading()) {
+  <p>Loading...</p>
+  } @else if (error()) {
+  <p class="error">{{ error() }}</p>
+  } @else if (projects().length === 0) {
+  <p>You haven't posted any projects yet. Go to <a routerLink="/projects">Projects</a> to create one.</p>
+  } @else {
+  <ul class="project-list">
+    @for (p of projects(); track p.id) {
+    <li class="project-card">
+      <a [routerLink]="['/projects', p.id]"><h3>{{ p.title }}</h3></a>
+      <dl>
+        <dt>Status</dt>
+        <dd><span class="status">{{ p.status }}</span></dd>
+        <dt>Budget</dt>
+        <dd>{{ p.budgetMin | currency:'USD':'symbol':'1.0-0' }} – {{ p.budgetMax | currency:'USD':'symbol':'1.0-0' }}</dd>
+        <dt>Deadline</dt>
+        <dd>{{ p.deadline | date:'mediumDate' }}</dd>
+        @if (p.acceptedFreelancerName) {
+        <dt>Freelancer</dt>
+        <dd>{{ p.acceptedFreelancerName }}</dd>
+        }
+      </dl>
+    </li>
+    }
+  </ul>
+  }
+</section>

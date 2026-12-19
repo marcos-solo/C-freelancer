@@ -1,0 +1,31 @@
+<section class="my-proposals-page">
+  <h1>My Proposals</h1>
+
+  @if (loading()) {
+  <p>Loading...</p>
+  } @else if (error()) {
+  <p class="error">{{ error() }}</p>
+  } @else if (proposals().length === 0) {
+  <p>You haven't submitted any proposals yet. Go to <a routerLink="/projects">Projects</a> to find work.</p>
+  } @else {
+  <ul class="proposal-list">
+    @for (pr of proposals(); track pr.id) {
+    <li class="proposal-card">
+      <div class="head">
+        <a [routerLink]="['/projects', pr.projectId]"><strong>{{ pr.projectTitle }}</strong></a>
+        <span class="status">{{ pr.status }}</span>
+      </div>
+      <dl>
+        <dt>Your amount</dt>
+        <dd>{{ pr.amount | currency:'USD':'symbol':'1.0-0' }}</dd>
+        <dt>Project status</dt>
+        <dd>{{ pr.projectStatus }}</dd>
+        <dt>Submitted</dt>
+        <dd>{{ pr.createdAt | date:'medium' }}</dd>
+      </dl>
+      <p class="cover">{{ pr.coverNote }}</p>
+    </li>
+    }
+  </ul>
+  }
+</section>

@@ -1,0 +1,31 @@
+<section class="profile-page">
+  @if (loading()) {
+  <p>Loading...</p>
+  } @else if (error()) {
+  <p class="error">{{ error() }}</p>
+  } @else if (profile(); as u) {
+  <h1>{{ u.displayName }}</h1>
+  <p class="role">{{ u.role }}</p>
+  @if (u.headline) { <p class="headline">{{ u.headline }}</p> }
+
+  <div class="rating-box">
+    <strong>{{ u.averageRating || 0 }}</strong> / 5
+    <span>({{ u.reviewCount }} review{{ u.reviewCount === 1 ? '' : 's' }})</span>
+  </div>
+
+  <h2>Reviews</h2>
+  @if (reviews().length === 0) {
+  <p>No reviews yet.</p>
+  } @else {
+  <ul class="review-list">
+    @for (r of reviews(); track r.id) {
+    <li class="review-card">
+      <div class="stars">{{ '★'.repeat(r.rating) }}{{ '☆'.repeat(5 - r.rating) }}</div>
+      <p>{{ r.comment }}</p>
+      <small>{{ r.createdAt | date:'medium' }}</small>
+    </li>
+    }
+  </ul>
+  }
+  }
+</section>

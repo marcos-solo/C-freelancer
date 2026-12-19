@@ -1,0 +1,55 @@
+.my-projects-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.project-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+  .project-card h3 {
+    margin: 0 0 0.5rem;
+  }
+
+  .project-card a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-card dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 0.75rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .project-card dt {
+    font-weight: 600;
+  }
+
+  .project-card dd {
+    margin: 0;
+  }
+
+.status {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  font-size: 0.85rem;
+}
+
+.error {
+  color: #b00020;
+}

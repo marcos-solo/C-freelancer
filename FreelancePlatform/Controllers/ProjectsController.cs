@@ -49,6 +49,44 @@ public class ProjectsController : ControllerBase
         return Ok(projects);
     }
 
+    // Must be defined BEFORE GetById("{id}") so "mine" isn't captured as an id
+    [HttpGet("mine")]
+    [Authorize(Policy = "ClientOnly")]
+    public async Task<IActionResult> GetMine()
+    {
+        var clientId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+        var projects = await _db.Projects
+            .Include(p => p.Client)
+            .Include(p => p.Proposals)
+                .ThenInclude(pr => pr.Freelancer)
+            .Where(p => p.ClientId == clientId)
+            .OrderByDescending(p => p.CreatedAt)
+            .Select(p => new ProjectResponseDto
+            {
+                Id = p.Id,
+                Title = p.Title,
+                Description = p.Description,
+                BudgetMin = p.BudgetMin,
+                BudgetMax = p.BudgetMax,
+                Deadline = p.Deadline,
+                Status = p.Status,
+                ClientId = p.ClientId,
+                ClientName = p.Client.DisplayName,
+                AcceptedFreelancerId = p.Proposals
+                    .Where(pr => pr.Status == "Accepted")
+                    .Select(pr => pr.FreelancerId)
+                    .FirstOrDefault(),
+                AcceptedFreelancerName = p.Proposals
+                    .Where(pr => pr.Status == "Accepted")
+                    .Select(pr => pr.Freelancer.DisplayName)
+                    .FirstOrDefault()
+            })
+            .ToListAsync();
+
+        return Ok(projects);
+    }
+
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
